@@ -1,0 +1,36 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { identity, milestones, lifeLanes } from '../data/site';
+---
+
+<SiteLayout title="About" description="Aditya Dange is a game developer and creator documenting the process of making games and learning in public." currentPage="about" eyebrow="A little context">
+  <section class="page-intro about-intro page-gutter">
+    <div class="mono page-index">AD / NOTES ON THE PERSON</div>
+    <p class="eyebrow mono">THE PERSON BEHIND THE PROJECTS</p>
+    <h1>Curious enough<br />to <em>keep going.</em></h1>
+    <p class="page-lede">I’m {identity.name}, a game developer interested in the systems beneath the play and the small decisions that make a world feel alive.</p>
+  </section>
+  <section class="about-statement page-gutter">
+    <div class="about-aside mono">01 / HOW I WORK</div>
+    <div><p>I like ideas that can be tested, felt, and improved. A controller that stops fighting the player. A quest that hands control back at the right moment. A procedural room that still feels authored.</p><p>I’m building a career in gameplay programming while learning to share the whole process: the experiments, the awkward first passes, and the satisfying moments when a system finally clicks.</p></div>
+  </section>
+  <section class="section-grid page-gutter about-lanes">
+    <div class="section-rail"><span class="section-number">02</span><span class="rail-line"></span><span class="rail-name mono">A FEW DIMENSIONS</span></div>
+    <div class="section-content">
+      <div class="section-heading-row"><div><p class="eyebrow mono">THE WORK IS ONE PART</p><h2>Different inputs.<br />Same curiosity.</h2></div></div>
+      <div class="about-lane-list">
+        {lifeLanes.map((lane) => <article><span class="mono">{lane.number} / {lane.mark}</span><h3>{lane.title}</h3><p>{lane.detail}</p></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="timeline page-gutter">
+    <div class="section-heading-row"><div><p class="eyebrow mono">03 / A FEW MARKERS</p><h2>The path so far.</h2></div><span class="mono timeline-tag">NOT A STRAIGHT LINE</span></div>
+    <div class="timeline-list">
+      {milestones.map((item) => <article><span class="mono">{item.period}</span><div><h3>{item.title}</h3><p>{item.detail}</p></div><strong>{item.place}</strong></article>)}
+    </div>
+  </section>
+  <section class="about-links page-gutter">
+    <p class="eyebrow mono">IF YOU’RE LOOKING FOR SOMETHING SPECIFIC</p>
+    <div><a href={identity.portfolio} target="_blank" rel="noreferrer">The existing portfolio <span aria-hidden="true">↗</span></a><a href={identity.github} target="_blank" rel="noreferrer">Code & experiments <span aria-hidden="true">↗</span></a><a href={identity.linkedin} target="_blank" rel="noreferrer">Professional profile <span aria-hidden="true">↗</span></a></div>
+  </section>
+</SiteLayout>

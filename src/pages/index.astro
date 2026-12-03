@@ -1,0 +1,107 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { identity, lifeLanes, projects } from '../data/site';
+
+const base = import.meta.env.BASE_URL;
+const featured = projects.slice(0, 3);
+---
+
+<SiteLayout
+  title="Home"
+  description="A personal HQ for Aditya Dange — game development, conversations, fitness, and the process behind making things."
+  currentPage="home"
+>
+  <section class="home-hero page-gutter">
+    <div class="hero-kicker mono"><span>INDEPENDENT PRACTICE</span><span>19°04′N · 72°52′E</span></div>
+    <div class="hero-main">
+      <div class="hero-heading-wrap">
+        <p class="hero-pretitle">A PERSONAL HQ FOR</p>
+        <h1 class="hero-heading">Making<br /><em>things</em> matter.</h1>
+        <p class="hero-intro">I’m {identity.shortName} — a game developer building playable worlds, sharing the process, and staying curious about everything around it.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href={`${base}projects/`}>Explore the work <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href={`${base}about/`}>A little about me <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Abstract diagram of Aditya’s creative practice">
+        <svg class="orbit-map" viewBox="0 0 420 420" role="img" aria-labelledby="orbit-title orbit-description">
+          <title id="orbit-title">A practice in motion</title>
+          <desc id="orbit-description">Three moving paths connect game development, conversations, and life outside the screen.</desc>
+          <circle cx="210" cy="210" r="154" class="orbit orbit-a" />
+          <ellipse cx="210" cy="210" rx="178" ry="97" transform="rotate(-38 210 210)" class="orbit orbit-b" />
+          <ellipse cx="210" cy="210" rx="178" ry="97" transform="rotate(38 210 210)" class="orbit orbit-c" />
+          <circle cx="210" cy="210" r="8" class="orbit-core" />
+          <circle cx="83" cy="115" r="7" class="orbit-point point-one" />
+          <circle cx="349" cy="174" r="6" class="orbit-point point-two" />
+          <circle cx="192" cy="379" r="6" class="orbit-point point-three" />
+          <text x="210" y="196" text-anchor="middle" class="orbit-center-title">CURIOSITY</text>
+          <text x="210" y="219" text-anchor="middle" class="orbit-center-sub">IS THE ENGINE</text>
+          <text x="34" y="87" class="orbit-caption">BUILD</text>
+          <text x="348" y="145" class="orbit-caption">SHARE</text>
+          <text x="202" y="408" class="orbit-caption">MOVE</text>
+        </svg>
+        <span class="art-index mono">FIG. 01 / THE LOOP</span>
+      </div>
+    </div>
+    <div class="hero-bottom mono"><span>GAME DEV · CREATIVE PROCESS · LIFE</span><span>SCROLL TO EXPLORE ↓</span></div>
+  </section>
+
+  <section class="section-grid page-gutter section-work" id="work">
+    <div class="section-rail"><span class="section-number">01</span><span class="rail-line"></span><span class="rail-name mono">SELECTED WORK</span></div>
+    <div class="section-content">
+      <div class="section-heading-row">
+        <div><p class="eyebrow mono">PLAYABLE IDEAS, UNDER CONSTRUCTION</p><h2>Building worlds<br />one system at a time.</h2></div>
+        <a class="arrow-link" href={`${base}projects/`} aria-label="View all projects">↗</a>
+      </div>
+      <div class="project-list">
+        {featured.map((project) => (
+          <a class="project-row" href={`${base}projects/${project.slug}/`}>
+            <span class="project-number mono">{project.number}</span>
+            <span class="project-main"><strong>{project.title}</strong><small>{project.discipline}</small></span>
+            <span class="project-engine mono">{project.engine}</span>
+            <span class="project-state"><i></i>{project.status}</span>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+      <div class="work-foot"><span class="mono">4 PROJECTS · 2 ENGINES · MANY QUESTIONS</span><a class="text-link" href={`${base}projects/`}>The whole shelf →</a></div>
+    </div>
+  </section>
+
+  <section class="section-grid page-gutter section-lanes" id="practice">
+    <div class="section-rail"><span class="section-number">02</span><span class="rail-line"></span><span class="rail-name mono">THE PRACTICE</span></div>
+    <div class="section-content">
+      <div class="section-heading-row">
+        <div><p class="eyebrow mono">MORE THAN THE SCREEN</p><h2>One life.<br />A few open tabs.</h2></div>
+        <p class="heading-note">Game development is the center of gravity. The rest keeps the ideas moving.</p>
+      </div>
+      <div class="lane-grid">
+        {lifeLanes.map((lane) => (
+          <article class="lane-card">
+            <div class="lane-meta mono"><span>{lane.number}</span><span>{lane.mark}</span></div>
+            <h3>{lane.title}</h3>
+            <p>{lane.detail}</p>
+            <span class="lane-orbit" aria-hidden="true"></span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="now-strip page-gutter">
+    <div class="now-status"><span class="status-dot" aria-hidden="true"></span><span class="mono">CURRENTLY / 2026</span></div>
+    <p>Working on <strong>Project Vanguard</strong>, finding the feel in movement and combat, and making room to share what the process teaches me.</p>
+    <a class="text-link" href={`${base}now/`}>What’s happening now <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section class="contact-band page-gutter">
+    <div class="contact-orbit" aria-hidden="true">↗</div>
+    <p class="eyebrow mono">HAVE A GOOD QUESTION OR A STRANGE IDEA?</p>
+    <h2>Let’s make<br /><em>something</em> of it.</h2>
+    <div class="contact-actions">
+      <a class="button button-paper" href={`mailto:${identity.email}`}>Write me an email <span aria-hidden="true">↗</span></a>
+      <button class="copy-email mono" type="button" data-copy-email={identity.email}><span data-copy-label>Copy email</span> <span aria-hidden="true">＋</span></button>
+    </div>
+    <span class="contact-caption mono">{identity.location.toUpperCase()} · OPEN TO GOOD CONVERSATIONS</span>
+  </section>
+</SiteLayout>

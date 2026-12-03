@@ -1,0 +1,50 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { projects, type Project } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: Project };
+const base = import.meta.env.BASE_URL;
+const related = projects.filter((item) => item.slug !== project.slug).slice(0, 2);
+---
+
+<SiteLayout title={project.title} description={project.summary} currentPage="projects" eyebrow="Project file">
+  <article class="case-study page-gutter">
+    <a class="back-link mono" href={`${base}projects/`}>← ALL WORK</a>
+    <header class="case-heading">
+      <div class="case-meta mono"><span>PROJECT / {project.number}</span><span>{project.status.toUpperCase()}</span></div>
+      <p class="eyebrow mono">{project.discipline.toUpperCase()}</p>
+      <h1>{project.title}</h1>
+      <p class="case-summary">{project.summary}</p>
+    </header>
+    <div class="case-signal" aria-hidden="true"><span class="signal-ring"></span><span class="signal-core"></span><span class="signal-code mono">FIELD NOTE<br />{project.number}—{(project.engine.split(' ')[0] ?? 'PROJECT').toUpperCase()}</span></div>
+    <div class="case-facts">
+      <div><span class="mono">ROLE</span><strong>{project.role}</strong></div>
+      <div><span class="mono">TOOLS</span><strong>{project.engine}</strong></div>
+      <div><span class="mono">STATE</span><strong>{project.status}</strong></div>
+    </div>
+    <section class="case-overview">
+      <p class="eyebrow mono">01 / THE IDEA</p>
+      <div><h2>A question<br />made playable.</h2><p>{project.overview}</p></div>
+    </section>
+    <section class="case-systems">
+      <p class="eyebrow mono">02 / SYSTEMS IN THE ROOM</p>
+      <div class="system-list">
+        {project.systems.map((system, index) => <div><span class="mono">0{index + 1}</span><strong>{system}</strong><i aria-hidden="true">↗</i></div>)}
+      </div>
+    </section>
+    <section class="case-notes">
+      <p class="eyebrow mono">03 / WORKING NOTES</p>
+      <div class="note-list">
+        {project.notes.map((note) => <article><h3>{note.title}</h3><p>{note.body}</p></article>)}
+      </div>
+    </section>
+    <nav class="related-work" aria-label="Related projects">
+      <span class="eyebrow mono">MORE FROM THE WORK SHELF</span>
+      {related.map((item) => <a href={`${base}projects/${item.slug}/`}><span class="mono">{item.number}</span><strong>{item.title}</strong><span aria-hidden="true">↗</span></a>)}
+    </nav>
+  </article>
+</SiteLayout>

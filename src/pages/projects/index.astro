@@ -1,0 +1,30 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { projects, identity } from '../../data/site';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<SiteLayout title="Work" description="Selected game development work by Aditya Dange, from combat systems to movement studies." currentPage="projects" eyebrow="The work shelf">
+  <section class="page-intro page-gutter">
+    <div class="mono page-index">AD / WORK INDEX — 04 ITEMS</div>
+    <p class="eyebrow mono">THINGS I’VE BEEN MAKING</p>
+    <h1>Playable ideas.<br /><em>Real questions.</em></h1>
+    <p class="page-lede">Each project is a small world for testing an idea: how combat feels, how a story hands control back, or how movement earns the next jump.</p>
+  </section>
+  <section class="work-index page-gutter" aria-label="Project list">
+    {projects.map((project) => (
+      <a class="work-index-row" href={`${base}projects/${project.slug}/`}>
+        <span class="work-index-num mono">{project.number}</span>
+        <span class="work-index-title"><strong>{project.title}</strong><small>{project.summary}</small></span>
+        <span class="work-index-engine mono">{project.engine}</span>
+        <span class="work-index-status">{project.status}<b aria-hidden="true">↗</b></span>
+      </a>
+    ))}
+  </section>
+  <section class="portfolio-note page-gutter">
+    <div class="note-index mono">OUTSIDE THIS SHELF / A LITTLE MORE</div>
+    <div><h2>More demos, clips<br />and project notes.</h2><p>The separate portfolio holds the deeper archive and visual case studies.</p></div>
+    <a class="button button-dark" href={identity.portfolio} target="_blank" rel="noreferrer">Open the portfolio repo <span aria-hidden="true">↗</span></a>
+  </section>
+</SiteLayout>

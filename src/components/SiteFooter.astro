@@ -1,0 +1,17 @@
+---
+import { identity } from '../data/site';
+
+type Props = { base: string };
+const { base } = Astro.props;
+---
+
+<footer class="site-footer">
+  <a class="footer-top" href={base} aria-label="Back to the top">AD<span>·</span> / BACK TO TOP ↑</a>
+  <p class="footer-note">A small corner of the internet, still in progress.</p>
+  <div class="footer-links">
+    <a href={identity.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+    <a href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+    <a href={`mailto:${identity.email}`}>Email ↗</a>
+  </div>
+  <span class="footer-year">© {new Date().getFullYear()} AD</span>
+</footer>
